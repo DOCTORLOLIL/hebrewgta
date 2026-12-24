@@ -40,3 +40,6 @@ q.addEventListener('input',run);document.querySelectorAll('.chip').forEach(funct
 document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on');f=b.dataset.f;run()})})})();
 (function(){var b=document.querySelector('.openall');if(!b)return;var open=false;
 b.addEventListener('click',function(){open=!open;document.querySelectorAll('.m details').forEach(function(d){d.open=open});b.textContent=open?'סגרו הכל':'פתחו הכל'})})();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vbtn');if(!b)return;e.preventDefault();e.stopPropagation();
+var w=document.createElement('div');w.className='vwrap';w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?autoplay=1&rel=0" title="סרטון הדרכה" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe><a class="vsrc" href="https://www.youtube.com/watch?v='+b.dataset.v+'" target="_blank" rel="noopener">פתחו ביוטיוב ↗</a>';
+b.replaceWith(w);});
