@@ -200,3 +200,8 @@ body.hide-names .m:not(.spoil) details[open] .t,body.hide-names .m:not(.spoil) d
 .gbimg+.gbimg{flex-basis:calc(50% - 7px)}
 .gbimg figcaption{flex-basis:100%;text-align:center;font-size:12px;opacity:.7}
 .gbimg figcaption a{color:inherit}
+.safe.hasimg{align-content:flex-start}
+.gbimg{align-content:flex-start;align-items:flex-start}
+.safe.hasimg .si{flex:1;min-width:0}
+.gbimg+.gbimg{flex-basis:100%}
+@media (max-width:420px){.gbimg,.gbimg+.gbimg,.safe.hasimg .si{flex:none}}
