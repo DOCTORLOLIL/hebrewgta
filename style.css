@@ -205,3 +205,18 @@ body.hide-names .m:not(.spoil) details[open] .t,body.hide-names .m:not(.spoil) d
 .safe.hasimg .si{flex:1;min-width:0}
 .gbimg+.gbimg{flex-basis:100%}
 @media (max-width:420px){.gbimg,.gbimg+.gbimg,.safe.hasimg .si{flex:none}}
+
+/* send-a-photo */
+.phbtn{margin-top:8px;font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px dashed #b98cff;background:transparent;color:#d9c2ff;cursor:pointer}
+.phbtn:hover{background:#2a1a4a}
+.phdlg{position:fixed;inset:0;z-index:999;background:rgba(5,2,12,.8);display:grid;place-items:center;padding:16px}
+.phdlg[hidden]{display:none}
+.phbox{position:relative;background:#1d1236;border:1px solid var(--line);border-radius:20px;padding:24px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px;font-size:17px}
+.phbox h3{margin:0;font-size:24px}.phk{margin:0;opacity:.8}
+.phbox label{display:flex;flex-direction:column;gap:6px}
+.phbox input[type=text],.phbox input[type=file]{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0618;color:#fff}
+.phbox .phok{flex-direction:row;align-items:flex-start;gap:8px;font-size:15px}
+.phsend{font:inherit;font-size:20px;font-weight:800;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,#ff3d8b,#ffb347);color:#1a0f2e;cursor:pointer}
+.phsend:disabled{opacity:.6}
+.phx{position:absolute;top:10px;left:12px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.phmsg{margin:0;font-weight:700;min-height:1.2em}.phnote{margin:0;font-size:13px;opacity:.7}

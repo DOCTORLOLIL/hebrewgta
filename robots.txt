@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /photos-admin.html
+
 Sitemap: https://hebrewgta.bulu.lol/sitemap.xml

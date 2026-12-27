@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>אישור צילומים · GTA עברית</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+body{margin:0;background:#120a22;color:#fff;font-family:Heebo,system-ui,Arial,sans-serif;font-size:20px}
+main{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:34px;margin:10px 0 20px}
+input{font-size:22px;padding:14px;border-radius:12px;border:2px solid #6b4fa0;background:#1d1236;color:#fff;width:100%;box-sizing:border-box}
+button{font-size:22px;font-weight:800;padding:16px 26px;border:0;border-radius:14px;cursor:pointer}
+.go{background:linear-gradient(90deg,#ff3d8b,#ffb347);color:#1a0f2e;margin-top:14px;width:100%}
+.ok{background:#1fd17a;color:#062}
+.no{background:#ff4d4d;color:#fff}
+.back{background:#444;color:#fff}
+.item{background:#1d1236;border:2px solid #3a2766;border-radius:18px;padding:16px;margin:18px 0}
+.item img{width:100%;max-height:420px;object-fit:contain;background:#000;border-radius:12px}
+.meta{margin:10px 0;line-height:1.6}
+.meta b{color:#ffb347}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns button{flex:1;min-width:140px}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:16px;font-weight:700}
+.pending{background:#ffb347;color:#1a0f2e}.approved{background:#1fd17a;color:#062}
+#msg{font-size:22px;margin:14px 0;color:#ffb347}
+</style>
+</head>
+<body><main>
+<h1>📷 אישור צילומים מהגולשים</h1>
+<div id="login"><label>סיסמת ניהול (אותה סיסמה של דף הצוות)<input id="pass" type="password" autocomplete="current-password"></label>
+<button class="go" id="enter">כניסה</button></div>
+<p id="msg"></p>
+<div id="list"></div>
+</main>
+<script>
+const SB='https://tmkerfftptzxnbejvbvp.supabase.co';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRta2VyZmZ0cHR6eG5iZWp2YnZwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4ODAyODAsImV4cCI6MjExMjQ1NjI4MH0.K33FrEkfcMTmgk7FlnnjPUrgtAIvJhmAqxU3bgDlRas';
+const PAGES={weapons:'נשקים',safes:'כספות',secrets:'סודות',packages:'פלמינגו'};
+let pass='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rpc=(fn,b)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
+const msg=t=>document.getElementById('msg').textContent=t;
+async function load(){
+  const r=await rpc('gta_photos_admin',{pass});
+  if(r.status===401){msg('סיסמה שגויה');return}
+  if(r.status===429){msg('יותר מדי ניסיונות. נסו שוב בעוד רבע שעה.');return}
+  if(!r.ok){msg('שגיאה בטעינה');return}
+  const rows=await r.json();document.getElementById('login').hidden=true;
+  const pend=rows.filter(x=>x.status==='pending').length;
+  msg(pend?`ממתינים לאישור: ${pend}`:'אין צילומים שממתינים לאישור 👌');
+  document.getElementById('list').innerHTML=rows.map(x=>{const src=SB+'/storage/v1/object/public/gta-photos/'+x.path;
+    return `<div class="item"><a href="${src}" target="_blank"><img src="${src}" alt=""></a>
+    <div class="meta"><span class="tag ${x.status}">${x.status==='pending'?'ממתין':'מאושר'}</span><br>
+    <b>עמוד:</b> ${PAGES[x.page]||esc(x.page)} · <b>כרטיס:</b> ${esc(x.card)}<br>
+    <b>שולח:</b> ${esc(x.name)||'ללא שם'} · ${new Date(x.created_at).toLocaleString('he-IL')}</div>
+    <div class="btns">${x.status==='pending'?`<button class="ok" data-id="${x.id}" data-s="approved">✅ אשר</button>`:''}
+    <button class="no" data-id="${x.id}" data-s="rejected">${x.status==='pending'?'❌ דחה':'🗑️ הסר מהאתר'}</button></div></div>`}).join('');
+}
+document.getElementById('enter').onclick=()=>{pass=document.getElementById('pass').value;load()};
+document.getElementById('pass').onkeydown=e=>{if(e.key==='Enter')document.getElementById('enter').click()};
+document.getElementById('list').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.disabled=true;
+  const r=await rpc('gta_photo_set',{pass,p_id:+b.dataset.id,p_status:b.dataset.s});
+  if(r.ok&&await r.json()===200)load();else{msg('הפעולה נכשלה');b.disabled=false}};
+</script>
+</body></html>
